@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quizzy – Test your brain</title>
+  <meta name="description" content="A fast, animated online quiz. Pick a topic and beat the timer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- floating background shapes -->
+  <div class="bg" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <main>
+
+    <!-- START SCREEN -->
+    <section id="start" class="screen active">
+      <h1 id="title" aria-label="Ready to quiz?">Ready to quiz?</h1>
+      <p class="lead">Pick a topic. You get 20 seconds per question.</p>
+      <div class="cats" id="cats"></div>
+      <p class="best" id="best"></p>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz" class="screen">
+      <header class="topbar">
+        <button class="ghost" id="quitBtn" aria-label="Back to topics">&larr; Topics</button>
+        <div class="stats">
+          <span class="chip" id="streakChip" title="Correct in a row">🔥 <b id="streak">0</b></span>
+          <span class="chip">Score <b id="score">0</b></span>
+        </div>
+      </header>
+
+      <div class="progress" role="progressbar" aria-label="Quiz progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="q-head">
+        <p class="q-count" id="qCount">Question 1 of 8</p>
+        <div class="timer" aria-label="Time left">
+          <svg viewBox="0 0 60 60">
+            <circle class="track" cx="30" cy="30" r="26"></circle>
+            <circle class="ring" id="ring" cx="30" cy="30" r="26"></circle>
+          </svg>
+          <span id="time">20</span>
+        </div>
+      </div>
+
+      <div class="card" id="card">
+        <h2 id="question">Question text</h2>
+        <div class="options" id="options"></div>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+        <button class="primary" id="nextBtn" hidden>Next question</button>
+      </div>
+    </section>
+
+    <!-- RESULT SCREEN -->
+    <section id="result" class="screen">
+      <div class="result-card">
+        <p class="result-label" id="resultLabel">Your score</p>
+        <div class="big-score"><span id="finalScore">0</span><small>/ <span id="finalTotal">8</span></small></div>
+        <p class="result-msg" id="resultMsg"></p>
+        <div class="result-actions">
+          <button class="primary" id="againBtn">Play again</button>
+          <button class="ghost" id="homeBtn">Choose another topic</button>
+        </div>
+      </div>
+
+      <h3 class="review-title">Review your answers</h3>
+      <ul class="review" id="review"></ul>
+    </section>
+
+  </main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
